@@ -53,11 +53,12 @@ h1,h2{font-family:var(--display);font-weight:800;line-height:.99;letter-spacing:
 .hero-logo{position:relative;width:100%;animation:float 7s ease-in-out infinite;filter:drop-shadow(0 10px 12px #000) drop-shadow(0 0 24px #08080b)}
 .hero-logo picture{display:block;width:100%}
 .hero-logo picture img{width:100%;height:auto}
-.hero-logo .white{position:absolute;inset:0;opacity:0;transition:opacity .3s ease}
-.hero-logo .chrome{transition:opacity .3s ease}
-@media (hover:hover) and (pointer:fine){.hero-logo:hover .white{opacity:1}.hero-logo:hover .chrome{opacity:0}}
-.hero-logo:active .white{opacity:1}
-.hero-logo:active .chrome{opacity:0}
+/* Chrome remains the source image and the no-WebGL / motion-off fallback. */
+.hero-logo .liquid-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;opacity:0}
+.hero-logo.liquid-ready .liquid-canvas{opacity:1}
+.hero-logo.liquid-ready .chrome{opacity:0}
+.motion-off .hero-logo .liquid-canvas{opacity:0}
+.motion-off .hero-logo .chrome{opacity:1}
 @keyframes float{0%,100%{transform:translateY(-5px)}50%{transform:translateY(5px)}}
 .hero-bottom{align-items:flex-end}
 .hero-intro p{font:500 11px/1.6 var(--mono);letter-spacing:.045em;color:var(--silver)}

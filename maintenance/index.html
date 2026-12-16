@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-CA" data-maintenance>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#09090b">
+  <meta name="robots" content="noindex,follow">
+  <title>Palace Creeps — Under Maintenance</title>
+  <link rel="icon" type="image/png" href="/assets/logos/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bounded:wght@800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <script src="/script.js?v=maintenance-1" defer></script>
+  <style>
+    :root{color-scheme:dark;--bg:#09090b;--ink:#f0f0f2;--muted:#aaaab3;--rule:#3c3b43;--violet:#6040ff;--pad:clamp(16px,4vw,56px);--mono:"IBM Plex Mono",monospace;--body:"Inter",Arial,sans-serif;--display:"Bounded","Inter",Arial,sans-serif}
+    *{box-sizing:border-box}
+    body{margin:0;min-width:280px;background:var(--bg);color:var(--ink);font:400 15px/1.6 var(--body);min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:0 var(--pad)}
+    header,footer{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px;font:400 11px/1.4 var(--mono);color:var(--muted)}
+    header img{display:block;width:clamp(116px,13vw,183px);height:auto}
+    header{border-bottom:1px solid var(--rule)}
+    footer{border-top:1px solid var(--rule)}
+    main{display:grid;place-items:center;padding:30px 0}
+    .panel{width:100%;min-height:min(650px,calc(100svh - 188px));display:grid;grid-template-rows:1fr auto;position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--rule);background:radial-gradient(ellipse at 50% 30%,#20153b 0%,#101017 42%,#08080b 80%)}
+    .panel::before,.panel::after{content:"";position:absolute;width:24px;height:24px;pointer-events:none;border:2px solid #d7d7d7;z-index:1}
+    .panel::before{top:0;left:0;border-right:0;border-bottom:0}
+    .panel::after{bottom:0;right:0;border-top:0;border-left:0}
+    .stage{display:grid;place-items:center;min-height:0;padding:clamp(32px,6vw,88px)}
+    .stage picture{display:block;width:min(100%,980px)}
+    .stage img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 14px #000)}
+    .message{display:flex;align-items:end;justify-content:space-between;gap:32px;padding:clamp(22px,4vw,56px);border-top:1px solid var(--rule);background:rgba(9,9,11,.84)}
+    h1,p{margin:0}
+    h1{font:800 clamp(31px,5.2vw,82px)/.99 var(--display);letter-spacing:-.055em}
+    h1 span{color:#a494ff}
+    p{margin-top:15px;color:var(--muted);font-size:clamp(14px,1.5vw,17px)}
+    a{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:16px 18px;color:#101014;background:var(--ink);font:500 12px var(--mono);text-decoration:none;white-space:nowrap}
+    a:hover{background:var(--violet);color:white}
+    a:focus-visible{outline:2px solid #a494ff;outline-offset:4px}
+    .retry{width:14px;height:14px;display:block;border:1.5px solid currentColor;border-left-color:transparent;border-radius:50%;position:relative;transform:rotate(-30deg)}
+    .retry::after{content:"";position:absolute;top:-3px;right:-3px;width:5px;height:5px;border-bottom:1.5px solid currentColor;border-right:1.5px solid currentColor}
+    @media(max-width:700px){
+      header,footer{min-height:58px;font-size:10px}
+      main{padding:16px 0}
+      .panel{min-height:calc(100svh - 150px)}
+      .stage{padding:28px 18px}
+      .stage img{max-width:380px}
+      .message{display:block;padding:22px 18px}
+      a{margin-top:25px;width:100%}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="/assets/logos/white-desktop.webp" alt="Palace Creeps" width="1800" height="493">
+    <span>INDEPENDENT DESIGN HOUSE</span>
+  </header>
+  <main>
+    <section class="panel" aria-labelledby="status">
+      <div class="stage">
+        <picture>
+          <source media="(max-width:600px)" srcset="/assets/logos/chrome-mobile.webp">
+          <img src="/assets/logos/chrome-desktop.webp" alt="" width="1800" height="493">
+        </picture>
+      </div>
+      <div class="message">
+        <div>
+          <h1 id="status">UNDER MAINTENANCE<span>.</span></h1>
+          <p>The site is temporarily offline. Check back soon.</p>
+        </div>
+        <a href="/maintenance/">CHECK AGAIN <span class="retry" aria-hidden="true"></span></a>
+      </div>
+    </section>
+  </main>
+  <footer><span>PALACE CREEPS © 2026</span><span>INDEPENDENT BY DESIGN.</span></footer>
+</body>
+</html>

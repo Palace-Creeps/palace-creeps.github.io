@@ -1,5 +1,25 @@
 (() => {
   "use strict";
+
+  // Palace Creeps maintenance switch: edit site-config.json, then commit.
+  // Check on every page; a missing/unavailable config never breaks the live site.
+  const maintenancePage = document.documentElement.hasAttribute("data-maintenance");
+  async function checkMaintenance() {
+    try {
+      const response = await fetch("/site-config.json", {cache: "no-store"});
+      if (!response.ok) return;
+      const config = await response.json();
+      if (typeof config.maintenanceMode !== "boolean") return;
+      if (maintenancePage) {
+        const preview = new URLSearchParams(location.search).get("preview") === "1";
+        if (!config.maintenanceMode && !preview) location.replace("/");
+      } else if (config.maintenanceMode) {
+        location.replace("/maintenance/");
+      }
+    } catch (_) {} // Network/config failures leave the current page usable.
+  }
+  checkMaintenance();
+  if (maintenancePage) return;
   const root = document.documentElement;
   const motionToggle = document.querySelector("#motion-toggle");
   const motionLabel = document.querySelector("#motion-label");
