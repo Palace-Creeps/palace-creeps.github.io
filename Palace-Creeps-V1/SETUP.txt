@@ -1,0 +1,50 @@
+PALACE CREEPS / V1
+GitHub Pages deployment
+
+1. Extract this ZIP.
+2. Open the Palace-Creeps/palace-creeps.github.io repository on GitHub.
+3. On the Code tab, click Add file > Upload files.
+4. Drag in index.html, style.css, script.js, the assets folder, and .nojekyll
+   (if hidden, you can create a blank .nojekyll file in GitHub directly).
+   The files must be at the repository ROOT, not inside a new folder.
+5. Commit changes to main.
+6. Wait for the Pages deployment to complete, then visit https://palacecreeps.com.
+
+IMPORTANT: Keep the existing CNAME file in the repository. The package does not
+include a replacement CNAME. Do not change GoDaddy or GitHub Pages DNS settings.
+Keep the current HTTPS configuration.
+
+LOCAL PREVIEW
+Extract everything into one folder. Open index.html in Chrome or use a local
+development server in VS Code. No build tools or dependencies required.
+Google Fonts need internet access. Offline fallback fonts are included in CSS.
+
+FILE ORGANIZATION
+index.html         Main content, navigation, section markup and SEO metadata
+style.css          Master typography, palette, layouts and breakpoints
+script.js          Fragment navigation, 3D wireframe Canvas and motion behaviour
+assets/logos/      All responsive logos and favicon
+assets/projects/   Optimized project images, poster frames and MP4 animations
+
+ADDING WORK
+Duplicate the work listing and project section in index.html, assigning each
+project a unique section ID and linking it via a hash (#project-name). Add its
+title to the titles object in script.js and add assets in a new projects folder.
+For autoplay on a future project section, expand the case study visibility
+checks in script.js to include the new project ID. Use video posters for loading.
+Keep case study art supplied by you and credits accurate.
+
+PARTNERS AND SOCIALS
+Partner image files and verified URLs have not been supplied yet. Current
+partner rows are typographic, with no fake links. Add supplied images and
+external anchors to the partner list in index.html. Add Instagram in the
+header-actions div when the exact account URL is known. Shop/Big Cartel is
+deliberately omitted until a confirmed link exists. No personal profile links.
+
+The Nike project is credited as archival work by Eighty Eight predating
+Palace Creeps. No personal name or Behance link is used in the website copy. The signed
+shoebox composition and five signed label designs are omitted from this
+package for privacy. The unsigned campaign grid is the featured image.
+
+No trackers, e-commerce, third-party animation frameworks or external image
+hosting. No ongoing hosting or SSL fees beyond domain registration.
