@@ -1,0 +1,39 @@
+/* Tradepost project — supplemental layouts, shared Palace Creeps master CSS stays intact. */
+.featured-project + .featured-project{margin-top:18px}
+.tradepost-feature .feature-art{background:#fff;min-width:0}
+.tradepost-feature .feature-art img{height:clamp(380px,42vw,600px);width:100%;object-fit:contain;transition:transform .5s}
+.tradepost-feature:hover .feature-art img{transform:none}
+.tradepost-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.96fr);gap:clamp(22px,5vw,84px);align-items:center}
+.tradepost-poster{max-height:780px;display:grid;place-items:center;background:#fff;border:1px solid var(--rule);overflow:hidden}
+.tradepost-poster img{display:block;width:100%;height:auto;max-height:780px;object-fit:contain}
+.tradepost-info{min-width:0}
+.tradepost-info h2{font-size:clamp(27px,4.15vw,64px);line-height:1.03}
+.tradepost-info p{margin-top:24px;color:var(--silver);font-size:clamp(15px,1.3vw,20px);max-width:630px}
+.tradepost-info .action{display:inline-flex;margin-top:24px}
+.tradepost-credit{margin-top:28px}
+.tradepost-archive{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tradepost-chapter-card{display:block;border:1px solid var(--rule);background:var(--panel);min-width:0;transition:border-color .2s}
+.tradepost-chapter-card:hover{border-color:var(--violet-light)}
+.tradepost-chapter-card img{width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;background:#09090b}
+.tradepost-chapter-card .chapter-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 15px;border-top:1px solid var(--rule);min-height:76px}
+.tradepost-chapter-card .mono{color:var(--muted)}
+.tradepost-chapter-card h3{margin:5px 0 0;font-family:var(--display);font-size:clamp(17px,1.75vw,25px);line-height:1.1}
+.tradepost-chapter-card .feature-arrow{width:39px;font-size:25px;flex:none}
+.tradepost-chapter-card:hover .feature-arrow{background:var(--violet);color:#fff}
+.tradepost-chapter-art{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:1380px;margin:auto}
+.tradepost-chapter-art figure{min-width:0;border:1px solid var(--rule);background:var(--panel)}
+.tradepost-chapter-art img{width:100%;height:auto}
+.tradepost-chapter-art figcaption{border-top:1px solid var(--rule);padding:12px;color:var(--muted)}
+.tradepost-chapter-credits{max-width:780px;margin:38px auto 0}
+@media(max-width:950px){.tradepost-archive{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){
+ .tradepost-feature .feature-art img{height:auto;max-height:none}
+ .tradepost-intro{grid-template-columns:1fr;gap:24px}
+ .tradepost-poster img{max-height:none}
+ .tradepost-archive{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .tradepost-chapter-card .chapter-meta{padding:10px;min-height:68px}
+ .tradepost-chapter-card .feature-arrow{width:30px;font-size:19px}
+ .tradepost-chapter-art{grid-template-columns:1fr}
+ .tradepost-chapter-credits{margin:26px 0 0}
+}
+@media(max-width:360px){.tradepost-archive{grid-template-columns:1fr}.tradepost-chapter-card .chapter-meta{min-height:64px}}
