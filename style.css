@@ -168,3 +168,13 @@ h1,h2{font-family:var(--display);font-weight:800;line-height:.99;letter-spacing:
 }
 @media(max-width:370px){.hero-bottom{flex-wrap:wrap;gap:10px}.hero-bottom .action{width:100%}.hero-intro p br{display:none}.hero-intro p{font-size:9px;word-spacing:2px}.brand{width:122px}.hero-top .mono{font-size:9px}.home-footer span:last-child{text-align:right}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* CSS-drawn arrow icons: consistent shapes without emoji/font substitution. */
+.arrow{display:inline-block;position:relative;width:.82em;height:.82em;flex:none;color:inherit;vertical-align:-.02em;--arrow-angle:0deg;transform:rotate(var(--arrow-angle))}
+.arrow::before,.arrow::after{content:"";position:absolute;display:block}
+.arrow::before{left:4%;right:6%;top:50%;height:max(1px,.075em);background:currentColor;transform:translateY(-50%)}
+.arrow::after{right:7%;top:50%;width:47%;height:47%;border-top:max(1px,.075em) solid currentColor;border-right:max(1px,.075em) solid currentColor;transform:translateY(-50%) rotate(45deg)}
+.arrow-ne{--arrow-angle:-45deg}
+.arrow-nw{--arrow-angle:-135deg}
+.arrow-w{--arrow-angle:180deg}
+.content-footer a,.back-link{white-space:nowrap}

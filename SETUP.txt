@@ -1,50 +1,35 @@
-PALACE CREEPS / V1
-GitHub Pages deployment
+PALACE CREEPS / V1.1
+Static GitHub Pages site
 
-1. Extract this ZIP.
-2. Open the Palace-Creeps/palace-creeps.github.io repository on GitHub.
-3. On the Code tab, click Add file > Upload files.
-4. Drag in index.html, style.css, script.js, the assets folder, and .nojekyll
-   (if hidden, you can create a blank .nojekyll file in GitHub directly).
-   The files must be at the repository ROOT, not inside a new folder.
-5. Commit changes to main.
-6. Wait for the Pages deployment to complete, then visit https://palacecreeps.com.
+V1.1 PATCH: Upload the CONTENTS of the extracted patch folder at the repository root.
+Replace the existing index.html, style.css, script.js and SETUP.txt.
+Add the work/, partners/ and about/ folders (with their index.html files).
+Do not remove the existing assets/ folder, CNAME or README.md.
+No artwork uploads or DNS changes required.
 
-IMPORTANT: Keep the existing CNAME file in the repository. The package does not
-include a replacement CNAME. Do not change GoDaddy or GitHub Pages DNS settings.
-Keep the current HTTPS configuration.
+ROUTES
+/                          index.html
+/work/                     work/index.html
+/work/nike-snkrs/           work/nike-snkrs/index.html
+/partners/                 partners/index.html
+/about/                    about/index.html
 
-LOCAL PREVIEW
-Extract everything into one folder. Open index.html in Chrome or use a local
-development server in VS Code. No build tools or dependencies required.
-Google Fonts need internet access. Offline fallback fonts are included in CSS.
-
-FILE ORGANIZATION
-index.html         Main content, navigation, section markup and SEO metadata
-style.css          Master typography, palette, layouts and breakpoints
-script.js          Fragment navigation, 3D wireframe Canvas and motion behaviour
-assets/logos/      All responsive logos and favicon
-assets/projects/   Optimized project images, poster frames and MP4 animations
+All pages share /style.css and /script.js. Browser refreshes and navigation
+work on each page without a client-side router. Old V1 hash links redirect.
 
 ADDING WORK
-Duplicate the work listing and project section in index.html, assigning each
-project a unique section ID and linking it via a hash (#project-name). Add its
-title to the titles object in script.js and add assets in a new projects folder.
-For autoplay on a future project section, expand the case study visibility
-checks in script.js to include the new project ID. Use video posters for loading.
-Keep case study art supplied by you and credits accurate.
+Add a card on work/index.html and create work/<project-name>/index.html
+with its own text, title, canonical URL, metadata and artwork. Put media
+in assets/projects/<project-name>/. Use absolute paths beginning with /assets/.
+Shared script.js handles the globe on the home page. For animations on future
+projects, expand the video autoplay check in script.js to include the new
+case study ID. Copy the shared header and footer as needed.
 
-PARTNERS AND SOCIALS
-Partner image files and verified URLs have not been supplied yet. Current
-partner rows are typographic, with no fake links. Add supplied images and
-external anchors to the partner list in index.html. Add Instagram in the
-header-actions div when the exact account URL is known. Shop/Big Cartel is
-deliberately omitted until a confirmed link exists. No personal profile links.
+LOCAL PREVIEW
+Use a local static HTTP server from the complete site's root, not file://.
+The patch alone does not include the artwork.
+Google Fonts need internet access; fallback fonts are included in CSS.
 
-The Nike project is credited as archival work by Eighty Eight predating
-Palace Creeps. No personal name or Behance link is used in the website copy. The signed
-shoebox composition and five signed label designs are omitted from this
-package for privacy. The unsigned campaign grid is the featured image.
-
-No trackers, e-commerce, third-party animation frameworks or external image
-hosting. No ongoing hosting or SSL fees beyond domain registration.
+The signed shoebox composition and five signed label designs remain omitted.
+Partner imagery and confirmed external/social links are still pending.
+No trackers, e-commerce, external animation libraries or paid hosting.

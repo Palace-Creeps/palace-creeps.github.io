@@ -1,50 +1,33 @@
 (() => {
   "use strict";
   const root = document.documentElement;
-  const pages = Array.from(document.querySelectorAll(".page"));
-  const nav = Array.from(document.querySelectorAll("[data-nav]"));
   const motionToggle = document.querySelector("#motion-toggle");
   const motionLabel = document.querySelector("#motion-label");
   const hero = document.querySelector("#hero");
   const logo = document.querySelector("#logo-position");
   const canvas = document.querySelector("#world");
-  const ctx = canvas.getContext("2d");
+  const ctx = canvas?.getContext("2d");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const finePointer = matchMedia("(hover:hover) and (pointer:fine)");
   const videos = Array.from(document.querySelectorAll(".art-motion"));
-  let active = "home", motion = !reduced.matches;
+  const active = document.querySelector(".page").id;
+  let motion = !reduced.matches;
   let frame = 0, last = 0, elapsed = 0;
   let width = 0, height = 0, dpr = 1, x = 0, y = 0, targetX = 0, targetY = 0;
   const visible = new Set();
-  // All links are ordinary fragment links. Browser history and deep links work.
+  // Each page is a real static document, with native browser navigation.
+  // Redirect old bookmarked fragment links from V1 to their new URLs.
+  const oldRoutes = {"#home":"/","#work":"/work/","#partners":"/partners/","#about":"/about/","#nike-snkrs":"/work/nike-snkrs/"};
+  function redirectLegacy() {
+    if (active !== "home" || !Object.hasOwn(oldRoutes,location.hash)) return false;
+    location.replace(oldRoutes[location.hash]);
+    return true;
+  }
+  if (redirectLegacy()) return;
+  if (active === "home") window.addEventListener("hashchange",redirectLegacy);
   root.classList.add("js");
   motionToggle.hidden = false;
-
-  function route(shouldFocus = true) {
-    const id = location.hash.slice(1);
-    if (id === "main") return;
-    const next = pages.some(page => page.id === id) ? id : "home";
-    active = next;
-    for (const page of pages) page.hidden = page.id !== active;
-    const selected = active === "nike-snkrs" ? "work" : active;
-    for (const link of nav) {
-      if (link.dataset.nav === selected) link.setAttribute("aria-current", "page");
-      else link.removeAttribute("aria-current");
-    }
-    const titles = {"home":"Independent Design House","work":"Work","partners":"Partners","about":"About Us","nike-snkrs":"Nike SNKRS / 2019"};
-    document.title = "Palace Creeps — " + titles[active];
-    window.scrollTo(0,0);
-    if (shouldFocus) {
-      const title = document.querySelector("#" + active + " h1");
-      title.setAttribute("tabindex","-1");
-      title.focus({preventScroll:true});
-    }
-    if (active === "nike-snkrs") { for (const v of videos) if (!v.poster) v.poster=v.dataset.poster; }
-    if (active === "home") resize();
-    else for (const v of videos) if (active !== "nike-snkrs") v.pause();
-    syncFrame();
-  }
-  window.addEventListener("hashchange", () => route());
+  for (const v of videos) if (!v.poster) v.poster = v.dataset.poster;
   // Store only the visitor's motion preference. No tracking or analytics.
   try {
     const saved = localStorage.getItem("pc-motion");
@@ -57,8 +40,8 @@
     motionLabel.textContent = motion ? "MOTION ON" : "MOTION OFF";
     if (!motion) {
       targetX = targetY = x = y = 0;
-      logo.style.setProperty("--logo-x","0px");
-      logo.style.setProperty("--logo-y","0px");
+      logo?.style.setProperty("--logo-x","0px");
+      logo?.style.setProperty("--logo-y","0px");
       for (const v of videos) v.pause();
     } else for (const v of visible) startVideo(v);
     if (active === "home") draw();
@@ -157,15 +140,17 @@
       if(!frame){ last=0;frame=requestAnimationFrame(tick); }
     } else if(frame) {cancelAnimationFrame(frame);frame=0;}
   }
-  hero.addEventListener("pointermove", e => {
+  hero?.addEventListener("pointermove", e => {
     if (!motion || !finePointer.matches || e.pointerType==="touch") return;
     const b=hero.getBoundingClientRect();
     targetX=Math.max(-1,Math.min(1,(e.clientX-b.left)/b.width*2-1));
     targetY=Math.max(-1,Math.min(1,(e.clientY-b.top)/b.height*2-1));
   });
-  hero.addEventListener("pointerleave", () => {targetX=targetY=0;});
-  if(window.ResizeObserver) new ResizeObserver(resize).observe(hero);
-  else window.addEventListener("resize",resize);
+  hero?.addEventListener("pointerleave", () => {targetX=targetY=0;});
+  if (hero) {
+    if (window.ResizeObserver) new ResizeObserver(resize).observe(hero);
+    else window.addEventListener("resize",resize);
+  }
 
   // Fetch moving artwork only when the case study and the clip are visible.
   function loadVideo(v) {
@@ -199,5 +184,5 @@
     syncFrame();
   });
   updateMotion();
-  route(false);
+  if (active === "home") resize();
 })();
