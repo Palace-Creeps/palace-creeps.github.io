@@ -37,3 +37,13 @@
  .tradepost-chapter-credits{margin:26px 0 0}
 }
 @media(max-width:360px){.tradepost-archive{grid-template-columns:1fr}.tradepost-chapter-card .chapter-meta{min-height:64px}}
+
+/* Editorial story — reusable on every Tradepost chapter. */
+.tradepost-story{width:100%;max-width:780px;margin:clamp(40px,6vw,86px) auto 0;padding-top:clamp(21px,3vw,42px);border-top:1px solid var(--rule)}
+.tradepost-story h2{font-size:clamp(27px,4vw,48px);line-height:1.07;letter-spacing:-.045em;overflow-wrap:break-word}
+.story-prose{max-width:65ch;margin-top:clamp(24px,3vw,38px);color:var(--paper);font-size:clamp(16px,1.3vw,19px);line-height:1.85}
+.story-prose p+p{margin-top:1.22em}
+.story-prose .story-sign{padding:13px 18px;border-left:2px solid var(--violet);font:500 .95em/1.6 var(--mono);color:var(--paper)}
+.story-prose .story-end{margin-top:1.6em;font-weight:600}
+.tradepost-story+.tradepost-chapter-credits{margin-top:clamp(38px,5vw,66px)}
+@media(max-width:700px){.story-prose{line-height:1.78}.tradepost-story .story-sign{padding:10px 14px}}
