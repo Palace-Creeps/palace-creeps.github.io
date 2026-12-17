@@ -47,3 +47,15 @@
 .story-prose .story-end{margin-top:1.6em;font-weight:600}
 .tradepost-story+.tradepost-chapter-credits{margin-top:clamp(38px,5vw,66px)}
 @media(max-width:700px){.story-prose{line-height:1.78}.tradepost-story .story-sign{padding:10px 14px}}
+
+/* Sequential reading links — local to Tradepost chapters. */
+.tradepost-chapter-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:780px;margin:clamp(34px,5vw,64px) auto 0}
+.tradepost-chapter-step{display:flex;align-items:center;gap:15px;padding:18px;border:1px solid var(--rule);background:var(--panel);min-height:90px;min-width:0;transition:border-color .2s,color .2s}
+.tradepost-chapter-step:hover,.tradepost-chapter-step:focus-visible{border-color:var(--violet-light);color:var(--violet-light)}
+.tradepost-chapter-step>span:not(.arrow){display:flex;flex-direction:column;gap:6px;min-width:0}
+.tradepost-chapter-step .mono{color:var(--muted)}
+.tradepost-chapter-step strong{font-family:var(--display);font-size:clamp(15px,1.6vw,20px);line-height:1.2;overflow-wrap:anywhere}
+.tradepost-chapter-step .arrow{font-size:22px}
+.tradepost-chapter-step.chapter-next{grid-column:2;flex-direction:row-reverse;text-align:right}
+.tradepost-chapter-card h3{overflow-wrap:anywhere}
+@media(max-width:700px){.tradepost-chapter-nav{grid-template-columns:1fr}.tradepost-chapter-step.chapter-next{grid-column:1}.tradepost-chapter-step{min-height:76px;padding:14px}}
