@@ -1,0 +1,42 @@
+.arcade-card .feature-art img,.arcade-card:hover .feature-art img{
+  object-fit:contain;height:clamp(420px,47vw,700px);transform:none
+}
+.arcade-card .feature-art{
+  min-width:0;background:radial-gradient(ellipse,#423771,#13111e 78%)
+}
+.arcade-card .feature-copy h2{font-size:clamp(30px,4.4vw,78px)}
+#arcade{scroll-margin-top:var(--header);overflow-wrap:anywhere}
+.arc-intro,#arcade article{
+  display:grid;grid-template-columns:1.1fr 1fr;gap:5vw;align-items:start;
+  padding-bottom:clamp(40px,6vw,110px)
+}
+.arc-intro{align-items:center;grid-template-columns:1fr 1.15fr}
+.arc-intro img{max-height:80svh;object-fit:contain}
+#arcade h1{font-size:clamp(46px,6vw,112px);margin:24px 0}
+#arcade nav{margin-top:32px;border-bottom:1px solid var(--rule)}
+#arcade nav a,#arcade dl div{
+  display:flex;align-items:baseline;gap:14px;padding:12px 0;border-top:1px solid var(--rule)
+}
+#arcade nav a span:last-child,#arcade dd{margin-left:auto}
+#arcade nav a:hover{background:var(--violet);color:white}
+#arcade article{border-top:1px solid var(--rule);padding-top:4vw;scroll-margin-top:var(--header)}
+#arcade figure span{display:block;text-align:right;padding:10px 0}
+#arcade h2{font-size:clamp(34px,3.8vw,70px);margin:14px 0;line-height:1.08}
+#arcade h2 > span{display:block;font:500 17px/1.45 var(--body);letter-spacing:0;margin-top:12px}
+#arcade p{color:var(--silver);max-width:62ch;margin-bottom:16px}
+#arcade article p.mono,#arcade a:hover{color:var(--violet-light)}
+#arcade p a,#arcade dd a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--violet-light)}
+#arcade h3{font-size:17px;margin:26px 0 6px}
+#arcade dl{font-size:14px;margin-bottom:24px}
+#arcade dt{color:var(--muted)}
+#arcade dd{text-align:right}
+@media(min-width:901px) and (min-aspect-ratio:4/3){
+  #arcade figure{position:sticky;top:calc(var(--header) + 12px)}
+  #arcade figure img{max-height:calc(100svh - var(--header) - 70px);object-fit:contain;object-position:right}
+}
+@media(max-width:800px){
+  .arcade-card .feature-art img{height:auto}
+  .arc-intro,#arcade article{grid-template-columns:100%;gap:22px}
+  #arcade article{padding-top:32px}
+  #arcade dl div{flex-wrap:wrap;gap:4px 12px}
+}
