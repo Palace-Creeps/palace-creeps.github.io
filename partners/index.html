@@ -18,6 +18,12 @@
   <link rel="stylesheet" href="/style.css">
   <script src="/script.js" defer></script>
   <title>Palace Creeps — Partners</title>
+  <style>
+    .partner-list h2 a {display:inline-block}
+    .partner-list h2 svg {width:.54em;height:.54em;margin-left:.22em;vertical-align:.08em;opacity:0}
+    .partner-list h2 a:is(:hover,:focus-visible,:active) {color:var(--violet-light)}
+    .partner-list h2 a:is(:hover,:focus-visible,:active) svg {opacity:1}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -41,11 +47,19 @@
     <section id="partners" class="page content-page" aria-labelledby="partners-title">
       <div class="page-heading"><h1 id="partners-title">PARTNERS<span class="period">.</span></h1><p class="mono">INDEPENDENT<br>CREATIVE NETWORK</p></div>
       <p class="section-intro">Independent creatives working across design, games, and illustration.</p>
-      <!-- Replace these text-only rows with supplied images and verified external links when available. -->
       <div class="partner-list">
-         <article><h2>EIGHTY EIGHT</h2><p>Photography</p></article>
-        <article><h2>SUNCOASTER<br>STUDIOS</h2><p>Independent creative studio</p></article>
-        <article><h2>YAZNAT</h2><p>Illustration</p></article>
+        <article>
+          <h2><a href="https://www.instagram.com/_eighty.eight/" target="_blank" rel="noopener noreferrer">EIGHTY EIGHT<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M10 4H4v16h16v-6M13 3h8v8M21 3 10 14"/></svg><span class="sr-only"> (opens in a new tab)</span></a></h2>
+          <p>Photography</p>
+        </article>
+        <article>
+          <h2><a href="https://suncoasterstudios.ca/" target="_blank" rel="noopener noreferrer">SUNCOASTER<br>STUDIOS<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M10 4H4v16h16v-6M13 3h8v8M21 3 10 14"/></svg><span class="sr-only"> (opens in a new tab)</span></a></h2>
+          <p>Independent creative studio</p>
+        </article>
+        <article>
+          <h2><a href="https://yaznat.carrd.co/" target="_blank" rel="noopener noreferrer">YAZNAT<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M10 4H4v16h16v-6M13 3h8v8M21 3 10 14"/></svg><span class="sr-only"> (opens in a new tab)</span></a></h2>
+          <p>Illustration</p>
+        </article>
       </div>
       <footer class="content-footer"><a href="/"><span class="arrow arrow-nw" aria-hidden="true"></span> HOME</a><span>PALACE CREEPS © 2026</span></footer>
     </section>
