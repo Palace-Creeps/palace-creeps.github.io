@@ -30,6 +30,29 @@
 .pc-network h3{margin:0;font:600 clamp(17px,1.5vw,23px)/1.35 Inter,sans-serif}
 .pc-network p{margin:12px 0 0;max-width:58ch;color:var(--silver,#ccc);font:400 clamp(15px,1.15vw,18px)/1.65 Inter,sans-serif}
 @media(max-width:760px){.pc-network article{grid-template-columns:1fr;gap:18px}.pc-network h2{font-size:clamp(24px,7.3vw,44px)}}
+    .pc-network h2 a {
+  display: inline;
+  transition: color .2s ease;
+}
+
+.pc-network h2 a span {
+  display: inline;
+}
+
+.pc-network h2 a svg {
+  display: inline-block;
+  vertical-align: top;
+  margin-left: .18em;
+  margin-top: .08em;
+  opacity: 0;
+  transform: translate(-3px, 3px);
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+.pc-network h2 a:is(:hover, :focus-visible) svg {
+  opacity: 1;
+  transform: translate(0, 0);
+}
   </style>
 </head>
 <body>
