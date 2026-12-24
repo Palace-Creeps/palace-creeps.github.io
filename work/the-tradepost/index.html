@@ -19,6 +19,17 @@
   <link rel="stylesheet" href="/work/the-tradepost/tradepost.css?v=1.5">
   <script src="/script.js" defer></script>
   <title>Palace Creeps — The Tradepost</title>
+<style>
+.tp-tabs{display:flex;gap:6px;margin:0 0 20px}
+.tp-tabs a{display:grid;place-items:center;text-align:center;padding:14px clamp(8px,2vw,24px);border:1px solid var(--rule);text-transform:uppercase}
+.tp-tabs a:hover,.tp-tabs a:focus-visible{border-color:var(--violet-light)}
+#chapters,#special-chapters{scroll-margin-top:calc(var(--header,110px) + 85px)}
+#special-chapters{display:none}
+#special-chapters:target{display:grid}
+#the-tradepost:has(#special-chapters:target) #chapters{display:none}
+#the-tradepost:not(:has(#special-chapters:target)) .tp-tabs a:first-child,
+#the-tradepost:has(#special-chapters:target) .tp-tabs a:last-child{background:var(--paper,#eee);color:#09090b}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -62,7 +73,10 @@
         </div>
       </div>
       <div class="section-title"><h2>CHAPTER ARCHIVE</h2></div>
-      <div class="tradepost-archive">
+      <nav aria-label="Tradepost collections" class="tp-tabs mono">
+        <a href="#chapters">Chapters</a><a href="#special-chapters">Special Chapters</a>
+      </nav>
+      <div id="chapters" class="tradepost-archive">
         <!-- DUPLICATE THIS CHAPTER CARD for each new issue. Keep the archive in reading order. -->
         <a class="tradepost-chapter-card" href="/work/the-tradepost/chapter-01/">
           <img src="/assets/projects/tradepost/chapter-01/thumbnail.webp" alt="Chapter 01 Mile Zero, illustrated pulp-style cover showing the desert garage under a starry sky" width="540" height="720" loading="lazy">
@@ -82,13 +96,6 @@
           <img src="/assets/projects/tradepost/chapter-03/thumbnail.webp" alt="Chapter 03 A Matter of Calibre, illustrated pulp-style cover showing Yide, a bulky suit of power armour and Dog in the garage" width="540" height="720" loading="lazy">
           <div class="chapter-meta">
             <div><p class="mono">CHAPTER 03</p><h3>A MATTER OF CALIBRE</h3></div>
-            <span class="feature-arrow" aria-hidden="true"><span class="arrow arrow-ne"></span></span>
-          </div>
-        </a>
-        <a class="tradepost-chapter-card" href="/work/the-tradepost/special_halloween/">
-          <img src="/assets/projects/tradepost/special_halloween/thumbnail.webp" alt="Halloween Special Weird Wasteland, illustrated pulp-style cover showing Phoney Bone standing on a red fuel drum beside the campfire, with two seated listeners" width="540" height="720" loading="lazy">
-          <div class="chapter-meta">
-            <div><p class="mono">HALLOWEEN SPECIAL</p><h3>WEIRD WASTELAND</h3></div>
             <span class="feature-arrow" aria-hidden="true"><span class="arrow arrow-ne"></span></span>
           </div>
         </a>
@@ -142,6 +149,22 @@
           </div>
         </a>
         <!-- ADD NEW CHAPTER CARDS ABOVE THIS COMMENT. -->
+      </div>
+      <div id="special-chapters" class="tradepost-archive">
+        <a class="tradepost-chapter-card" href="/work/the-tradepost/special_halloween/">
+          <img src="/assets/projects/tradepost/special_halloween/thumbnail.webp" alt="Halloween Special Weird Wasteland, illustrated pulp-style cover showing Phoney Bone standing on a red fuel drum beside the campfire, with two seated listeners" width="540" height="720" loading="lazy">
+          <div class="chapter-meta">
+            <div><p class="mono">HALLOWEEN SPECIAL</p><h3>WEIRD WASTELAND</h3></div>
+            <span class="feature-arrow" aria-hidden="true"><span class="arrow arrow-ne"></span></span>
+          </div>
+        </a>
+        <a class="tradepost-chapter-card" href="/work/the-tradepost/special_christmas/">
+          <img src="/assets/projects/tradepost/special_christmas/cover.webp" alt="Christmas Special Christmas on ZE Rocks, illustrated pulp-style cover showing Hunter and Mr. Freeze wearing sunglasses and holding tanning reflectors beside a yellow beer crate" width="540" height="720" loading="lazy">
+          <div class="chapter-meta">
+            <div><p class="mono">CHRISTMAS SPECIAL</p><h3>CHRISTMAS ON ZE ROCKS</h3></div>
+            <span class="feature-arrow" aria-hidden="true"><span class="arrow arrow-ne"></span></span>
+          </div>
+        </a>
       </div>
       <footer class="content-footer"><a href="/work/"><span class="arrow arrow-w" aria-hidden="true"></span> ALL WORK</a><span>PALACE CREEPS © 2026</span></footer>
     </section>
