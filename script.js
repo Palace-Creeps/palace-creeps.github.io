@@ -20,6 +20,44 @@
   }
   checkMaintenance();
   if (maintenancePage) return;
+
+  // PALACE UPLINK — public navigation only. Auth remains on the separate Worker.
+  // Keep this enhancement independent of the existing motion and maintenance code.
+  try {
+    const uplinkURL = "https://palace-creeps-access.palacecreeps.workers.dev/";
+    const nav = document.querySelector(".site-header .primary-nav");
+    const about = nav?.querySelector('a[data-nav="about"][href="/about/"]');
+    if (about && nav.querySelector('a[data-nav="work"]') && nav.querySelector('a[data-nav="partners"]')) {
+      // Scope the four-column mobile layout to the enhanced header. Keeping these
+      // rules with the link avoids version mismatches with cached style.css files.
+      if (!document.getElementById("pc-uplink-nav-layout")) {
+        const style = document.createElement("style");
+        style.id = "pc-uplink-nav-layout";
+        style.textContent = [
+          "@media(max-width:700px){",
+          "  .primary-nav.pc-uplink-ready{grid-template-columns:repeat(4,minmax(0,1fr))}",
+          "  .primary-nav.pc-uplink-ready > a{padding:0 4px;text-align:center;line-height:1.2}",
+          "}",
+          "@media(max-width:370px){",
+          "  .primary-nav.pc-uplink-ready > a{font-size:11px;padding:0 2px}",
+          "}"
+        ].join("\n");
+        document.head.appendChild(style);
+      }
+
+      if (!nav.querySelector('a[data-nav="uplink"]')) {
+        const link = document.createElement("a");
+        link.href = uplinkURL;
+        link.dataset.nav = "uplink";
+        link.textContent = "PALACE UPLINK";
+        about.insertAdjacentElement("afterend", link);
+      }
+      nav.classList.add("pc-uplink-ready");
+    }
+  } catch (_) {
+    // Navigation enhancement must never interrupt the public portfolio.
+  }
+
   const root = document.documentElement;
   const motionToggle = document.querySelector("#motion-toggle");
   const motionLabel = document.querySelector("#motion-label");
