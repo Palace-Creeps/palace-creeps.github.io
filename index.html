@@ -19,6 +19,26 @@
   <script src="/script.js" defer></script>
   <script src="/chrome.js" defer></script>
   <title>Palace Creeps — Independent Design House</title>
+  <style>
+    .pc-donate {
+      display:flex; align-items:center; justify-content:center;
+      width:clamp(108px,11vw,160px); min-height:50px;
+      border:1px solid #ffffffad; background:transparent; color:white;
+      font:500 12px var(--mono); letter-spacing:.05em;
+    }
+    .pc-donate:is(:hover,:focus-visible,:active) {
+      background:var(--violet,#6040ff); border-color:var(--violet,#6040ff); color:white;
+    }
+    @media (prefers-reduced-motion:no-preference) {
+      .pc-donate {transition:background-color .15s,border-color .15s}
+    }
+    @media (max-width:600px) {
+      .pc-donate {min-height:44px;font-size:11px;width:100px}
+    }
+    @media (max-width:370px) {
+      .hero-bottom .hero-intro,.pc-donate {width:100%}
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -61,7 +81,7 @@
         </div>
         <div class="hero-bottom">
           <div class="hero-intro">
-            <p>GRAPHIC DESIGN<br>ART DIRECTION<br>VISUAL CULTURE</p>
+            <a class="pc-donate" href="https://ko-fi.com/palacecreeps" target="_blank" rel="noopener noreferrer" aria-label="Tip Jar: Leave a tip for Palace Creeps on Ko-fi (opens in a new tab)">TIP JAR</a>
           </div>
           <div class="hero-ruler" aria-hidden="true"></div>
           <a class="explore action" href="/work/">EXPLORE WORK <span class="arrow arrow-ne" aria-hidden="true"></span></a>
