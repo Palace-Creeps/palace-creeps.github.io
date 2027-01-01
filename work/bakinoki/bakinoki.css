@@ -1,0 +1,91 @@
+/* BAKINOKI — project-specific styles. Do not change the shared portfolio layout. */
+.bakinoki-card {
+  grid-template-columns: minmax(0,1.35fr) minmax(0,1fr);
+}
+.bakinoki-card .feature-art {
+  display:block;
+  min-width:0;
+  background:#0a0909;
+}
+.bakinoki-card .feature-art img,
+.bakinoki-card:hover .feature-art img {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:1699 / 1234;
+  object-fit:contain;
+  transform:none;
+}
+.bakinoki-card .feature-copy {
+  min-width:0;
+  padding:clamp(24px,3.9vw,70px);
+  gap:clamp(16px,2vw,28px);
+}
+.bakinoki-card .feature-copy h2 {
+  font-size:clamp(34px,4.4vw,78px);
+  overflow-wrap:anywhere;
+}
+.bakinoki-card .feature-arrow {flex:none}
+#bakinoki .bakinoki-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  gap:clamp(28px,5vw,84px);
+  align-items:start;
+}
+#bakinoki .bakinoki-gallery {
+  grid-column:1;
+  grid-row:1;
+  display:grid;
+  gap:clamp(22px,4vw,60px);
+  min-width:0;
+}
+#bakinoki .bakinoki-overview {
+  grid-column:2;
+  grid-row:1;
+  min-width:0;
+}
+#bakinoki .bakinoki-meta {color:var(--muted);margin-bottom:24px}
+#bakinoki h1 {
+  font-size:clamp(42px,5.5vw,90px);
+  overflow-wrap:anywhere;
+}
+#bakinoki .bakinoki-subtitle {font-size:clamp(18px,1.6vw,25px);color:var(--silver);margin-top:16px}
+#bakinoki .bakinoki-description {font-size:clamp(15px,1.2vw,20px);color:var(--muted);margin-top:28px;max-width:54ch}
+#bakinoki .bakinoki-status {color:var(--violet-light);margin-top:34px}
+#bakinoki .bakinoki-teaser {
+  min-width:0;
+  border:1px solid var(--rule);
+  background:var(--panel);
+}
+#bakinoki .bakinoki-teaser img {
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+}
+#bakinoki .bakinoki-teaser figcaption {
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  padding:14px 16px;
+  border-top:1px solid var(--rule);
+  color:var(--muted);
+}
+#bakinoki .bakinoki-teaser figcaption a:hover {color:var(--violet-light)}
+@media (min-width:1121px) {
+  #bakinoki .bakinoki-overview {position:sticky;top:calc(var(--header) + 24px)}
+}
+@media (max-width:1120px) {
+  .bakinoki-card {grid-template-columns:1fr}
+  .bakinoki-card .feature-copy {border-left:0;border-top:1px solid var(--rule)}
+  .bakinoki-card .feature-copy h2 {font-size:clamp(34px,7vw,64px)}
+}
+@media (max-width:800px) {
+  #bakinoki .bakinoki-layout {grid-template-columns:1fr}
+  #bakinoki .bakinoki-overview {grid-column:1;grid-row:1}
+  #bakinoki .bakinoki-gallery {grid-column:1;grid-row:2}
+  #bakinoki .bakinoki-meta {margin-bottom:16px}
+  #bakinoki .bakinoki-description {margin-top:18px}
+  #bakinoki .bakinoki-status {margin-top:22px}
+}
