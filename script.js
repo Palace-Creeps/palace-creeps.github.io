@@ -1,3 +1,58 @@
+// Palace Creeps • portfolio images. Use data-allow-save on an image or wrapper to opt out.
+;(() => {
+  const art = 'main :is(img,canvas,video:not([controls])):not([data-allow-save],[data-allow-save] *,a[download] *,button *,nav *,[role="button"] *)';
+  const style = document.createElement('style');
+  style.textContent = art + '{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}' +
+    art + ':is(a *){pointer-events:none} main a:has(img):not([download],[data-allow-save],[data-allow-save] *){-webkit-user-drag:none}';
+  document.head.append(style);
+  // Keep direct artwork links inside a full-resolution viewer.
+  const imageLink=t=>{
+    const a=t.closest('main a[href]');
+    if(!a||a.closest('[data-allow-save],[download]')||a.origin!==location.origin)return;
+    if(/\.(webp|png|jpe?g|gif|avif)$/i.test(a.pathname))return a;
+  };
+  document.addEventListener('contextmenu',e=>{
+    if(e.target instanceof Element && imageLink(e.target))e.preventDefault();
+  },true);
+  document.addEventListener('click',e=>{
+    if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||!(e.target instanceof Element))return;
+    const a=imageLink(e.target);
+    if(!a||!window.HTMLDialogElement||a.closest('dialog'))return;
+    const d=document.createElement('dialog'),img=new Image(),close=document.createElement('button');
+    d.setAttribute('aria-label','Full artwork');
+    d.style.cssText='position:fixed;inset:0;margin:auto;padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none;background:#09090b;overflow:auto;overscroll-behavior:contain';
+    img.src=a.href;
+    img.alt=a.closest('figure')?.querySelector('img')?.alt||a.querySelector('img')?.alt||'Full artwork';
+    img.style.cssText='display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in;-webkit-touch-callout:none;user-select:none';
+    img.draggable=false;
+    img.oncontextmenu=event=>event.preventDefault();
+    img.onclick=()=>{
+      const zoom=img.style.width==='100%';
+      img.style.width=zoom?'auto':'100%';
+      img.style.height=zoom?'auto':'100%';
+      img.style.maxWidth='none';
+      img.style.maxHeight='none';
+      img.style.margin='auto';
+      img.style.cursor=zoom?'zoom-out':'zoom-in';
+    };
+    close.type='button';
+    close.textContent='CLOSE ×';
+    close.style.cssText='position:fixed;top:16px;right:16px;background:#09090b;color:white;border:1px solid white;padding:14px;cursor:pointer;z-index:2';
+    close.onclick=()=>d.close();
+    d.onclose=()=>d.remove();
+    d.append(close,img);
+    document.body.append(d);
+    d.showModal();
+    e.preventDefault();
+  });
+  function guard(e) {
+    const t=e.target;
+    if (!(t instanceof Element)) return;
+    if (t.matches(art) || (e.type==='dragstart' && t.closest('main a')?.querySelector(art) && !t.closest('[data-allow-save]'))) e.preventDefault();
+  }
+  document.addEventListener('contextmenu',guard,true);
+  document.addEventListener('dragstart',guard,true);
+})();
 (() => {
   "use strict";
 
